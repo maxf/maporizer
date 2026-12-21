@@ -2,6 +2,9 @@
  <!ATTLIST osm version            CDATA #FIXED "0.6"><!-- decimal floating point -->
  <!ATTLIST osm generator          CDATA #IMPLIED><!-- UTF-8 encoded, informative -->
  <!ATTLIST osm timestamp          CDATA #IMPLIED>
+ <!ATTLIST osm copyright          CDATA #IMPLIED>
+ <!ATTLIST osm attribution        CDATA #IMPLIED>
+ <!ATTLIST osm license            CDATA #IMPLIED>
 
  <!ELEMENT bounds EMPTY>
  <!ATTLIST bounds minlat        CDATA #REQUIRED><!-- decimal floating point <= "0.6" -->

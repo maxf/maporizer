@@ -8,6 +8,16 @@
     </xsl:attribute>
   </xsl:template>
 
+  <xsl:key name="way-by-id" match="way" use="@id"/>
+
+  <xsl:template match="way">
+    <xsl:if test="generate-id() = generate-id(key('way-by-id', @id)[1])">
+      <xsl:copy>
+        <xsl:apply-templates select="@*|node()"/>
+      </xsl:copy>
+    </xsl:if>
+  </xsl:template>
+
   <xsl:template match="@ref">
     <xsl:variable name="parent" select="name(parent::node())"/>
     <xsl:attribute name="ref">

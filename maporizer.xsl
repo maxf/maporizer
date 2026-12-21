@@ -16,18 +16,24 @@
   <x:variable name="border-height" select="$H - $border - $bottom-border"/>
   <x:variable name="F" select="($border-width div $border-height) * 1.6"/>
 
-  <x:variable name="minLon" select="/osm/bounds/@minlon + 0.015 - 0.013"/>
-  <x:variable name="maxLon" select="/osm/bounds/@maxlon - 0.015 - 0.013"/>
-  <x:variable name="minLat" select="/osm/bounds/@minlat + 0.015"/>
-  <x:variable name="maxLat" select="/osm/bounds/@maxlat - 0.015"/>
+  <x:variable name="minLon" select="/osm/bounds/@minlon"/>
+  <x:variable name="maxLon" select="/osm/bounds/@maxlon"/>
+  <x:variable name="minLat" select="/osm/bounds/@minlat"/>
+  <x:variable name="maxLat" select="/osm/bounds/@maxlat"/>
 
   <x:output indent="yes"/>
 
-  <x:template match="/"><x:apply-templates/></x:template>
+  <x:template match="/">
+    <x:message>minLon: <x:value-of select="$minLon"/></x:message>
+    <x:message>maxLon: <x:value-of select="$maxLon"/></x:message>
+    <x:message>minLat: <x:value-of select="$minLat"/></x:message>
+    <x:message>maxLat: <x:value-of select="$maxLat"/></x:message>
+    <x:apply-templates/>
+  </x:template>
 
   <x:template match="osm">
     <svg version="1.1" viewBox="0 0 {$W} {$H}" width="{$pxWidth}" height="{$pxHeight}" id="svgroot">
-      <style>@import url(style.css);</style>
+      <style><x:value-of select="unparsed-text('style.css')"/></style>
 
       <rect x="0" y="0" width="{$W}" height="{$H}" class="background"/>
 
