@@ -8,7 +8,8 @@
   <x:param name="pxHeight" select="'1000px'"/>
   <x:param name="border" select="200"/>
   <x:param name="bottom-border" select="800"/>
-  <x:param name="title" select="'Sheffield'"/>
+  <x:param name="title" select="'SHEFFIELD'"/>
+  <x:param name="subtitle" select="'South Yorkshire'"/>
 
   <x:param name="bgCol" select="'white'"/>
 
@@ -127,9 +128,9 @@
                       @v='secondary' or
                       @v='tertiary' or
                       @v='residential' or
+                      @v='primary_link' or
                       @v='trunk' or
                       @v='trunk_link' or
-                      @v='primary_link' or
                       @v='unclassified')]]"
               mode="road"/>
 
@@ -161,11 +162,23 @@
             height="{$border-height}"
             class="border"/>
 
+      <!-- thick border around map -->
+      <rect x="{$border - 50}" y="{$border - 50}"
+            width="{$border-width + 100}"
+            height="{$border-height + 100}"
+            class="border-thick"/>
+
       <text
-          x="{$W div 2}" y="{$H - 200}"
-          font-size="550"
+          x="{$W div 2}" y="{$H - 280}"
+          font-size="500"
           text-anchor="middle"
           class="title"><x:value-of select="$title"/></text>
+
+      <text
+          x="{$W div 2}" y="{$H}"
+          font-size="200"
+          text-anchor="middle"
+          class="title"><x:value-of select="$subtitle"/></text>
    </svg>
   </x:template>
 

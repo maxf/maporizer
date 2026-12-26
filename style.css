@@ -1,14 +1,21 @@
+@font-face {
+  font-family: "MyFont";
+  src: url("Arial.woff") format("woff");
+}
+text { font-family: "MyFont", sans-serif; }
+
+
+
 .background {
 //  fill: black;
   fill:  white;
 }
 
 .way {
-    stroke: #888;
-// stroke: #000;
-    fill: none;
-    stroke-linejoin: round;
-    stroke-linecap: round;
+  stroke: #000;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
 }
 
 .way.xl {stroke-width: 0.00012;}
@@ -20,7 +27,14 @@
 .border {
     fill: none;
 //    stroke: #BBB;
-stroke: black;
+    stroke: black;
+    stroke-width: 20;
+}
+
+.border-thick {
+    fill: none;
+//    stroke: #BBB;
+    stroke: black;
     stroke-width: 5;
 }
 
@@ -28,8 +42,8 @@ stroke: black;
 #    fill: #BBB;
     fill: black;
     stroke: black;
-    font-family: DejaVu Sans;
-    font-weight: 100;
+#    font-family: DejaVu Sans;
+#    font-weight: 100;
 }
 
 .park {

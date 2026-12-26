@@ -1,5 +1,6 @@
 sheffield.svg: sheffield-fixed.osm maporizer.xsl style.css
 	java -jar saxon.jar -s:$< -xsl:maporizer.xsl -o:$@ param=value
+	@echo Done
 
 sheffield-fixed.osm: sheffield.osm fix-osm.xsl
 	java -jar saxon.jar -s:$< -xsl:fix-osm.xsl -o:$@
