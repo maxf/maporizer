@@ -104,40 +104,57 @@
           <x:apply-templates
               select="(way|relation)[tag[@k='landuse' and @v='industrial']]" mode="industrial"/>
           -->
-          <x:apply-templates
-              select="(way|relation)[tag[@k='natural' and @v='water']]" mode="water"/>
           <!--
           <x:apply-templates
               select="(way|relation)[tag[@k='natural' and @v='wood']]"
               mode="park"/>
           -->
-          <x:apply-templates
-              select="(way|relation)[tag[@k='waterway' and (@v='canal' or @v='river')]]"
-              mode="waterway"/>
+          <g id="waterway" class="waterway">
+            <x:apply-templates
+                select="(way|relation)[tag[@k='waterway' and (@v='canal' or @v='river')]]"
+                mode="waterway"/>
+          </g>
 
-          <!--
-                                @v='residential' or
+          <g id="ways-xl" class="way xl">
+            <x:apply-templates
+                select="way[tag[@k='highway' and (@v='primary' or
+                        @v='primary_link' or
+                        @v='trunk' or
+                        @v='trunk_link')]]"
+                mode="road"/>
+          </g>
 
+          <g id="ways-l" class="way l">
 
-                      @v='footway' or
-                      @v='pedestrian'
-          -->
+            <x:apply-templates
+                select="way[tag[@k='highway' and @v='secondary']]"
+                mode="road"/>
+          </g>
 
-          <x:apply-templates
-              select="way[tag[@k='highway' and (@v='primary' or
-                      @v='secondary' or
-                      @v='tertiary' or
-                      @v='residential' or
-                      @v='primary_link' or
-                      @v='trunk' or
-                      @v='trunk_link' or
-                      @v='unclassified')]]"
-              mode="road"/>
+          <g id="ways-m" class="way m">
+            <x:apply-templates
+                select="way[tag[@k='highway' and (@v='tertiary' or
+                        @v='unclassified')]]"
+                mode="road"/>
+          </g>
 
-          <x:apply-templates
-              select="way[tag[@k='railway' and @v='rail']]"
-              mode="road"/>
+          <g id="ways-s" class="way s">
+            <x:apply-templates
+                select="way[tag[@k='highway' and @v='residential']]"
+                mode="road"/>
+          </g>
 
+          <g id="ways-xs" class="way xs">
+            <x:apply-templates
+                select="way[tag[@k='highway' and @v='pedestrian']]"
+                mode="road"/>
+          </g>
+
+          <g id="ways-rw" class="way xs">
+            <x:apply-templates
+                select="way[tag[@k='railway' and @v='rail']]"
+                mode="road"/>
+          </g>
         </g>
       </g>
 
@@ -182,96 +199,15 @@
    </svg>
   </x:template>
 
-  <x:template match="relation" mode="park">
-    <x:apply-templates select="member" mode="park"/>
-  </x:template>
-
-  <x:template match="relation" mode="farmland">
-    <x:apply-templates select="member" mode="farmland"/>
-  </x:template>
-
-  <x:template match="relation" mode="industrial">
-    <x:apply-templates select="member" mode="industrial"/>
-  </x:template>
-
-  <!--
-  <x:template match="relation" mode="water">
-    <x:apply-templates select="member" mode="water"/>
-  </x:template>
-  -->
-
-  <x:template match="member" mode="park">
-    <x:call-template name="path">
-      <x:with-param name="way" select="id(@ref)"/>
-      <x:with-param name="class" select="'park'"/>
-    </x:call-template>
-  </x:template>
-
-  <x:template match="member" mode="farmland">
-    <x:call-template name="path">
-      <x:with-param name="way" select="id(@ref)"/>
-      <x:with-param name="class" select="'farmland'"/>
-    </x:call-template>
-  </x:template>
-
-  <x:template match="member" mode="industrial">
-    <x:call-template name="path">
-      <x:with-param name="way" select="id(@ref)"/>
-      <x:with-param name="class" select="'industrial'"/>
-    </x:call-template>
-  </x:template>
-
-  <!--
-  <x:template match="member" mode="water">
-    <x:call-template name="path">
-      <x:with-param name="way" select="id(@ref)"/>
-      <x:with-param name="class" select="'water'"/>
-    </x:call-template>
-  </x:template>
-  -->
-
-
   <x:template match="way" mode="road">
-    <x:variable name="size">
-      <x:choose>
-        <x:when test="tag[@k='highway' and (@v='primary' or @v='trunk' or @v='trunk_link' or @v='primary_link')]">xl</x:when>
-        <x:when test="tag[@k='highway' and @v='secondary']">l</x:when>
-        <x:when test="tag[@k='highway' and (@v='tertiary' or @v='unclassified')]">m</x:when>
-        <x:when test="tag[@k='highway' and @v='residential']">s</x:when>
-        <x:when test="tag[@k='highway' and @v='pedestrian']">s</x:when>
-        <x:otherwise>xs</x:otherwise>
-      </x:choose>
-    </x:variable>
-    <x:call-template name="path">
-      <x:with-param name="class" select="concat('way ', $size)"/>
-    </x:call-template>
+    <x:call-template name="path"/>
   </x:template>
 
-  <x:template match="way" mode="park">
-    <x:call-template name="path">
-      <x:with-param name="class" select="'park'"/>
-    </x:call-template>
-  </x:template>
-
-  <x:template match="way" mode="farmland">
-    <x:call-template name="path">
-      <x:with-param name="class" select="'farmland'"/>
-    </x:call-template>
-  </x:template>
-
-  <x:template match="way" mode="industrial">
-    <x:call-template name="path">
-      <x:with-param name="class" select="'industrial'"/>
-    </x:call-template>
-  </x:template>
-
-  <!--
   <x:template match="way" mode="water">
     <x:call-template name="path">
       <x:with-param name="class" select="'water'"/>
     </x:call-template>
   </x:template>
-  -->
 
   <x:template match="way" mode="waterway">
     <x:call-template name="path">

@@ -4,7 +4,11 @@
 }
 text { font-family: "MyFont", sans-serif; }
 
-
+.water, .waterway {
+  stroke-width: 0.0002;
+  stroke: black;
+  fill: none;
+}
 
 .background {
 //  fill: black;
@@ -62,14 +66,4 @@ text { font-family: "MyFont", sans-serif; }
     fill: #ccc;
     stroke: black;
     stroke-width: 0.00002;
-}
-
-.waterway {
-    stroke: black;
-    fill: none;
-    stroke-width: 0.0002;
-}
-
-.water {
-  fill: #88f;
 }
