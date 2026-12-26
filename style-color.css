@@ -1,0 +1,61 @@
+.background {
+//  fill: black;
+  fill:  #e0e4cc;
+}
+
+.way {
+    stroke: #888;
+// stroke: #000;
+    fill: none;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+.way.xl {stroke-width: 0.00012;}
+.way.l {stroke-width: 0.00010;}
+.way.m {stroke-width: 0.00008;}
+.way.s {stroke-width: 0.00006;}
+.way.xs {stroke-width: 0.00004;}
+
+.border {
+    fill: none;
+//    stroke: #BBB;
+stroke: black;
+    stroke-width: 5;
+}
+
+.title {
+#    fill: #BBB;
+    fill: black;
+    stroke: black;
+    font-family: DejaVu Sans;
+    font-weight: 100;
+}
+
+.park {
+    fill: #262;
+    stroke: black;
+    stroke-width: 0.00002;
+}
+
+.farmland {
+    fill: #a88535;
+    stroke: black;
+    stroke-width: 0.00002;
+}
+
+.industrial {
+    fill: #ccc;
+    stroke: black;
+    stroke-width: 0.00002;
+}
+
+.waterway {
+    stroke: #88f;
+    fill: none;
+    stroke-width: 0.0005;
+}
+
+.water {
+  fill: #88f;
+}

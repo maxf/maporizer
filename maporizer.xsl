@@ -8,9 +8,9 @@
   <x:param name="pxHeight" select="'1000px'"/>
   <x:param name="border" select="200"/>
   <x:param name="bottom-border" select="800"/>
-  <x:param name="title" select="'D O U A I'"/>
+  <x:param name="title" select="'Sheffield'"/>
 
-  <x:param name="bgCol" select="'#e0e4cc'"/>
+  <x:param name="bgCol" select="'white'"/>
 
   <x:variable name="border-width" select="$W - (2 * $border)"/>
   <x:variable name="border-height" select="$H - $border - $bottom-border"/>
@@ -77,7 +77,7 @@
         </x:variable>
 
         <g transform="{$trans2}" id="trans2">
-
+          <!--
           <x:apply-templates
               select="(way|relation)[tag[@k='leisure' and
                       (@v='common' or
@@ -102,18 +102,25 @@
 
           <x:apply-templates
               select="(way|relation)[tag[@k='landuse' and @v='industrial']]" mode="industrial"/>
-
+          -->
           <x:apply-templates
               select="(way|relation)[tag[@k='natural' and @v='water']]" mode="water"/>
-
+          <!--
           <x:apply-templates
               select="(way|relation)[tag[@k='natural' and @v='wood']]"
               mode="park"/>
-
+          -->
           <x:apply-templates
               select="(way|relation)[tag[@k='waterway' and (@v='canal' or @v='river')]]"
               mode="waterway"/>
 
+          <!--
+                                @v='residential' or
+
+
+                      @v='footway' or
+                      @v='pedestrian'
+          -->
 
           <x:apply-templates
               select="way[tag[@k='highway' and (@v='primary' or
@@ -123,11 +130,7 @@
                       @v='trunk' or
                       @v='trunk_link' or
                       @v='primary_link' or
-                      @v='unclassified' or
-                      @v='cycleway' or
-                      @v='service' or
-                      @v='footway' or
-                      @v='pedestrian')]]"
+                      @v='unclassified')]]"
               mode="road"/>
 
           <x:apply-templates
@@ -178,9 +181,11 @@
     <x:apply-templates select="member" mode="industrial"/>
   </x:template>
 
-   <x:template match="relation" mode="water">
+  <!--
+  <x:template match="relation" mode="water">
     <x:apply-templates select="member" mode="water"/>
   </x:template>
+  -->
 
   <x:template match="member" mode="park">
     <x:call-template name="path">
@@ -203,12 +208,15 @@
     </x:call-template>
   </x:template>
 
+  <!--
   <x:template match="member" mode="water">
     <x:call-template name="path">
       <x:with-param name="way" select="id(@ref)"/>
       <x:with-param name="class" select="'water'"/>
     </x:call-template>
   </x:template>
+  -->
+
 
   <x:template match="way" mode="road">
     <x:variable name="size">
@@ -244,12 +252,13 @@
     </x:call-template>
   </x:template>
 
+  <!--
   <x:template match="way" mode="water">
     <x:call-template name="path">
       <x:with-param name="class" select="'water'"/>
     </x:call-template>
   </x:template>
-
+  -->
 
   <x:template match="way" mode="waterway">
     <x:call-template name="path">
@@ -260,7 +269,7 @@
   <x:template name="path">
     <x:param name="way" select="."/>
     <x:param name="class" select="''"/>
-    <path class="{$class}">
+    <path class="{$class}" id="{$way/@id}">
       <x:attribute name="d">
         <x:for-each select="$way/nd">
           <x:variable name="node" select="id(@ref)"/>

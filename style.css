@@ -1,6 +1,6 @@
 .background {
 //  fill: black;
-  fill:  #e0e4cc;
+  fill:  white;
 }
 
 .way {
@@ -51,9 +51,9 @@ stroke: black;
 }
 
 .waterway {
-    stroke: #88f;
+    stroke: black;
     fill: none;
-    stroke-width: 0.0005;
+    stroke-width: 0.0002;
 }
 
 .water {
