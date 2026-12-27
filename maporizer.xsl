@@ -78,44 +78,17 @@
         </x:variable>
 
         <g transform="{$trans2}" id="trans2">
-          <!--
-          <x:apply-templates
-              select="(way|relation)[tag[@k='leisure' and
-                      (@v='common' or
-                      @v='park' or
-                      @v='golf_course' or
-                      @v='pitch' or
-                      @v='nature_reserve' or
-                      @v='garden' or
-                      @v='playground')]]"
-              mode="park"/>
 
-          <x:apply-templates
-              select="(way|relation)[(tag[@k='landuse' and
-                      (@v='cemetery' or
-                      @v='meadow' or
-                      @v='village_green' or
-                      @v='allotments')] or (tag[@k='natural']))]"
-              mode="park"/>
-
-          <x:apply-templates
-              select="(way|relation)[tag[@k='landuse' and @v='farmland']]" mode="farmland"/>
-
-          <x:apply-templates
-              select="(way|relation)[tag[@k='landuse' and @v='industrial']]" mode="industrial"/>
-          -->
-          <!--
-          <x:apply-templates
-              select="(way|relation)[tag[@k='natural' and @v='wood']]"
-              mode="park"/>
-          -->
-          <g id="waterway" class="waterway">
+          <!-- WATER -->
+          <g id="waterway">
             <x:apply-templates
                 select="(way|relation)[tag[@k='waterway' and (@v='canal' or @v='river')]]"
                 mode="waterway"/>
           </g>
 
-          <g id="ways-xl" class="way xl">
+
+          <!-- ROADS -->
+          <g id="ways-xl" stroke-width="0.00012">
             <x:apply-templates
                 select="way[tag[@k='highway' and (@v='primary' or
                         @v='primary_link' or
@@ -124,33 +97,33 @@
                 mode="road"/>
           </g>
 
-          <g id="ways-l" class="way l">
+          <g id="ways-l" stroke-width="0.00010">
 
             <x:apply-templates
                 select="way[tag[@k='highway' and @v='secondary']]"
                 mode="road"/>
           </g>
 
-          <g id="ways-m" class="way m">
+          <g id="ways-m" stroke-width="0.00008">
             <x:apply-templates
                 select="way[tag[@k='highway' and (@v='tertiary' or
                         @v='unclassified')]]"
                 mode="road"/>
           </g>
 
-          <g id="ways-s" class="way s">
+          <g id="ways-s" stroke-width="0.00006">
             <x:apply-templates
                 select="way[tag[@k='highway' and @v='residential']]"
                 mode="road"/>
           </g>
 
-          <g id="ways-xs" class="way xs">
+          <g id="ways-xs" stroke-width="0.00004">
             <x:apply-templates
                 select="way[tag[@k='highway' and @v='pedestrian']]"
                 mode="road"/>
           </g>
 
-          <g id="ways-rw" class="way xs">
+          <g id="ways-rw" stroke-width="0.00004">
             <x:apply-templates
                 select="way[tag[@k='railway' and @v='rail']]"
                 mode="road"/>
@@ -200,25 +173,34 @@
   </x:template>
 
   <x:template match="way" mode="road">
-    <x:call-template name="path"/>
-  </x:template>
-
-  <x:template match="way" mode="water">
     <x:call-template name="path">
-      <x:with-param name="class" select="'water'"/>
+      <x:with-param name="stroke-width" select="0.0001" />
+      <x:with-param name="stroke" select="'black'"/>
+      <x:with-param name="fill" select="'none'"/>
+      <x:with-param name="stroke-linejoin" select="'round'"/>
+      <x:with-param name="stroke-linecap" select="'round'"/>
     </x:call-template>
   </x:template>
 
   <x:template match="way" mode="waterway">
     <x:call-template name="path">
-      <x:with-param name="class" select="'waterway'"/>
+      <x:with-param name="stroke-width" select="0.0002" />
+      <x:with-param name="stroke" select="'black'"/>
+      <x:with-param name="fill" select="'none'"/>
     </x:call-template>
   </x:template>
 
   <x:template name="path">
     <x:param name="way" select="."/>
     <x:param name="class" select="''"/>
-    <path class="{$class}" id="{$way/@id}">
+    <x:param name="stroke-width" select="0.0002" />
+    <x:param name="stroke" select="'black'"/>
+    <x:param name="fill" select="'none'"/>
+    <path
+        stroke-width="{$stroke-width}"
+        stroke="{$stroke}"
+        fill="{$fill}"
+        id="{$way/@id}">
       <x:attribute name="d">
         <x:for-each select="$way/nd">
           <x:variable name="node" select="id(@ref)"/>

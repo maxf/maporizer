@@ -4,29 +4,17 @@
 }
 text { font-family: "MyFont", sans-serif; }
 
-.water, .waterway {
-  stroke-width: 0.0002;
-  stroke: black;
-  fill: none;
-}
-
 .background {
 //  fill: black;
   fill:  white;
 }
 
-.way {
+path.way, g.way {
   stroke: #000;
   fill: none;
   stroke-linejoin: round;
   stroke-linecap: round;
 }
-
-.way.xl {stroke-width: 0.00012;}
-.way.l {stroke-width: 0.00010;}
-.way.m {stroke-width: 0.00008;}
-.way.s {stroke-width: 0.00006;}
-.way.xs {stroke-width: 0.00004;}
 
 .border {
     fill: none;
