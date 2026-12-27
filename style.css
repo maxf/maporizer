@@ -4,11 +4,6 @@
 }
 text { font-family: "MyFont", sans-serif; }
 
-.background {
-//  fill: black;
-  fill:  white;
-}
-
 path.way, g.way {
   stroke: #000;
   fill: none;
@@ -23,19 +18,9 @@ path.way, g.way {
     stroke-width: 20;
 }
 
-.border-thick {
-    fill: none;
-//    stroke: #BBB;
-    stroke: black;
-    stroke-width: 5;
-}
-
 .title {
-#    fill: #BBB;
     fill: black;
     stroke: black;
-#    font-family: DejaVu Sans;
-#    font-weight: 100;
 }
 
 .park {

@@ -36,7 +36,7 @@
     <svg version="1.1" viewBox="0 0 {$W} {$H}" width="{$pxWidth}" height="{$pxHeight}" id="svgroot">
       <style><x:value-of select="unparsed-text('style.css')"/></style>
 
-      <rect x="0" y="0" width="{$W}" height="{$H}" class="background"/>
+      <rect id="background" x="0" y="0" width="{$W}" height="{$H}" fill="white" />
 
       <g transform="matrix({($W - 2 * $border) div $F}, 0, 0, {$H - $border - $bottom-border}, {$border}, {$border})">
 
@@ -80,7 +80,7 @@
         <g transform="{$trans2}" id="trans2">
 
           <!-- WATER -->
-          <g id="waterway">
+          <g id="waterway-20" stroke-width="0.0002">
             <x:apply-templates
                 select="(way|relation)[tag[@k='waterway' and (@v='canal' or @v='river')]]"
                 mode="waterway"/>
@@ -88,7 +88,7 @@
 
 
           <!-- ROADS -->
-          <g id="ways-xl" stroke-width="0.00012">
+          <g id="ways-xl-12" stroke-width="0.00012">
             <x:apply-templates
                 select="way[tag[@k='highway' and (@v='primary' or
                         @v='primary_link' or
@@ -97,33 +97,32 @@
                 mode="road"/>
           </g>
 
-          <g id="ways-l" stroke-width="0.00010">
-
+          <g id="ways-l-10" stroke-width="0.00010">
             <x:apply-templates
                 select="way[tag[@k='highway' and @v='secondary']]"
                 mode="road"/>
           </g>
 
-          <g id="ways-m" stroke-width="0.00008">
+          <g id="ways-m-8" stroke-width="0.00008">
             <x:apply-templates
                 select="way[tag[@k='highway' and (@v='tertiary' or
                         @v='unclassified')]]"
                 mode="road"/>
           </g>
 
-          <g id="ways-s" stroke-width="0.00006">
+          <g id="ways-s-6" stroke-width="0.00006">
             <x:apply-templates
                 select="way[tag[@k='highway' and @v='residential']]"
                 mode="road"/>
           </g>
 
-          <g id="ways-xs" stroke-width="0.00004">
+          <g id="ways-xs-4" stroke-width="0.00004">
             <x:apply-templates
                 select="way[tag[@k='highway' and @v='pedestrian']]"
                 mode="road"/>
           </g>
 
-          <g id="ways-rw" stroke-width="0.00004">
+          <g id="ways-rail-4" stroke-width="0.00004">
             <x:apply-templates
                 select="way[tag[@k='railway' and @v='rail']]"
                 mode="road"/>
@@ -133,30 +132,39 @@
 
 
       <!-- clipping rectangles -->
-      <rect x="{$border div 2}" y="{$border div 2}"
+      <rect id="clip1"
+            x="{$border div 2}" y="{$border div 2}"
             width="{$W - $border}" height="{$H - $bottom-border}"
             fill="none" stroke="{$bgCol}" stroke-width="{$border}"/>
 
-      <rect x="0" y="{$H - $bottom-border}"
+      <rect id="clip2"
+            x="0" y="{$H - $bottom-border}"
             width="{$W}" height="{$bottom-border}"
             fill="{$bgCol}" />
 
       <x:variable name="Z" select="20000"/>
-      <rect x="{-$Z div 2}" y="{-$Z div 2}"
+      <rect id="clip3"
+            x="{-$Z div 2}" y="{-$Z div 2}"
             width="{$W + $Z}" height="{$H + $Z}"
             fill="none" stroke="white" stroke-width="{$Z}"/>
 
       <!-- thin border around map -->
-      <rect x="{$border}" y="{$border}"
+      <rect id="thin-border"
+            x="{$border}" y="{$border}"
             width="{$border-width}"
             height="{$border-height}"
-            class="border"/>
+            fill="none"
+            stroke="black"
+            stroke-width="10"/>
 
       <!-- thick border around map -->
-      <rect x="{$border - 50}" y="{$border - 50}"
+      <rect id="thick-border"
+            x="{$border - 50}" y="{$border - 50}"
             width="{$border-width + 100}"
             height="{$border-height + 100}"
-            class="border-thick"/>
+            fill="none"
+            stroke="black"
+            stroke-width="20"/>
 
       <text
           x="{$W div 2}" y="{$H - 280}"
@@ -174,7 +182,6 @@
 
   <x:template match="way" mode="road">
     <x:call-template name="path">
-      <x:with-param name="stroke-width" select="0.0001" />
       <x:with-param name="stroke" select="'black'"/>
       <x:with-param name="fill" select="'none'"/>
       <x:with-param name="stroke-linejoin" select="'round'"/>
@@ -193,11 +200,9 @@
   <x:template name="path">
     <x:param name="way" select="."/>
     <x:param name="class" select="''"/>
-    <x:param name="stroke-width" select="0.0002" />
     <x:param name="stroke" select="'black'"/>
     <x:param name="fill" select="'none'"/>
     <path
-        stroke-width="{$stroke-width}"
         stroke="{$stroke}"
         fill="{$fill}"
         id="{$way/@id}">
