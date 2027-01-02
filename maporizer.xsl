@@ -8,7 +8,7 @@
   <x:param name="pxHeight" select="'1000px'"/>
   <x:param name="border" select="200"/>
   <x:param name="bottom-border" select="800"/>
-  <x:param name="title" select="'SHEFFIELD'"/>
+  <x:param name="title" select="'S H E F F I E L D'"/>
   <x:param name="subtitle" select="'South Yorkshire'"/>
 
   <x:param name="bgCol" select="'white'"/>
@@ -33,7 +33,7 @@
   </x:template>
 
   <x:template match="osm">
-    <svg version="1.1" viewBox="0 0 {$W} {$H}" width="{$pxWidth}" height="{$pxHeight}" id="svgroot">
+    <svg version="1.1" viewBox="-20 20 {$W+40} {$H+40}" width="{$pxWidth}" height="{$pxHeight}" id="svgroot">
       <style><x:value-of select="unparsed-text('style.css')"/></style>
 
       <rect id="background" x="0" y="0" width="{$W}" height="{$H}" fill="white" />
@@ -166,17 +166,33 @@
             stroke="black"
             stroke-width="20"/>
 
-      <text
-          x="{$W div 2}" y="{$H - 280}"
-          font-size="500"
-          text-anchor="middle"
-          class="title"><x:value-of select="$title"/></text>
+      <g id="titles">
+        <text
+            x="{$W div 2}" y="{$H - 330}"
+            font-size="400"
+            text-anchor="middle"
+            class="title"><x:value-of select="$title"/></text>
 
-      <text
-          x="{$W div 2}" y="{$H}"
-          font-size="200"
-          text-anchor="middle"
-          class="title"><x:value-of select="$subtitle"/></text>
+        <line
+            x1="200" y1="{$H - 150}"
+            x2="{$H - 200}" y2="{$H - 150}"
+            stroke="black"
+            stroke-width="5"/>
+
+        <rect x="{$W div 2 - 800}" y="{$H - 270}" width="1600" height="170" fill="white" stroke="none"/>
+
+
+        <text
+            x="{$W div 2}" y="{$H - 100}"
+            font-size="170"
+            text-anchor="middle"
+            class="title"><x:value-of select="$subtitle"/></text>
+      </g>
+
+      <rect id="background2" x="0" y="0" width="{$W}" height="{$H}" fill="none" stroke="red" stroke-width="2"/>
+
+
+
    </svg>
   </x:template>
 
